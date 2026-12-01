@@ -3,91 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Achievement Engine | 成就引擎</title>
-  <meta name="description" content="Achievement Engine 成就引擎官方网站 —— 集成客户端发布、精选游戏存档库与结构化成就攻略。" />
+  <title>Achievement Engine — 全平台成就与奖杯攻略引擎</title>
+  <meta name="description" content="Achievement Engine 是一款支持 Steam、PlayStation 与 Epic 的 Windows 桌面全成就攻略工具，集成了进度同步、章节图文攻略、游戏内悬浮窗与安全社区存档生态。" />
   <style>
     :root {
-      --bg-base: #090c12;
-      --bg-surface: #111622;
-      --bg-elevated: #171e2e;
-      --bg-hover: #1e273b;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-gold: rgba(245, 185, 66, 0.35);
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
+      --bg-0: #06080d;
+      --bg-1: #0c101a;
+      --bg-2: #121826;
+      --bg-3: #192133;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --text-0: #f8fafc;
+      --text-1: #cbd5e1;
+      --text-2: #94a3b8;
+      --text-3: #64748b;
       --gold: #f5b942;
-      --gold-bright: #ffd166;
-      --gold-glow: rgba(245, 185, 66, 0.16);
+      --gold-2: #ffd97d;
+      --gold-bg: rgba(245, 185, 66, 0.12);
+      --gold-line: rgba(245, 185, 66, 0.36);
       --cyan: #38bdf8;
-      --cyan-glow: rgba(56, 189, 248, 0.14);
+      --cyan-bg: rgba(56, 189, 248, 0.12);
+      --purple: #a78bfa;
       --green: #34d399;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
+      --green-bg: rgba(52, 211, 153, 0.12);
+      --radius: 14px;
+      --radius-lg: 22px;
       --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: var(--font-sans);
-      background-color: var(--bg-base);
-      color: var(--text-primary);
+      background-color: var(--bg-0);
+      color: var(--text-0);
       line-height: 1.6;
-      min-height: 100vh;
       overflow-x: hidden;
       background-image:
-        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(245, 185, 66, 0.11), transparent),
-        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(56, 189, 248, 0.08), transparent);
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(245, 185, 66, 0.12), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 88% 12%, rgba(56, 189, 248, 0.08), transparent 70%);
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; color: inherit; }
 
     .container {
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
-    /* Header */
+    /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(9, 12, 18, 0.78);
-      border-bottom: 1px solid var(--border);
+      z-index: 60;
+      background: rgba(6, 8, 13, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .navbar-inner {
+    .nav-inner {
+      height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      gap: 16px;
+      gap: 20px;
     }
 
     .brand {
@@ -95,795 +81,792 @@
       align-items: center;
       gap: 12px;
       font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: 0.01em;
+      font-size: 1.05rem;
     }
 
-    .brand-icon {
-      width: 36px;
-      height: 36px;
+    .brand-mark {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, rgba(245, 185, 66, 0.22), rgba(56, 189, 248, 0.14));
-      border: 1px solid var(--border-gold);
       display: grid;
       place-items: center;
-      color: var(--gold);
-      box-shadow: 0 0 20px var(--gold-glow);
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.25), rgba(56, 189, 248, 0.16));
+      border: 1px solid var(--gold-line);
+      color: var(--gold-2);
+      box-shadow: 0 0 24px rgba(245, 185, 66, 0.18);
     }
 
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      font-weight: 500;
+    .brand small {
       display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-2);
       line-height: 1.1;
     }
 
-    .nav-links {
+    .nav-menu {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
-    .nav-link {
+    .nav-menu a {
       padding: 8px 14px;
-      border-radius: var(--radius-sm);
+      border-radius: 8px;
       font-size: 0.9rem;
-      color: var(--text-secondary);
-      transition: all 0.2s ease;
+      color: var(--text-2);
+      transition: 0.2s;
     }
 
-    .nav-link:hover, .nav-link.active {
-      color: var(--text-primary);
+    .nav-menu a:hover {
+      color: var(--text-0);
       background: rgba(255, 255, 255, 0.06);
     }
 
-    .nav-actions {
+    .nav-right {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 10px 18px;
-      border-radius: var(--radius-sm);
+      border-radius: 10px;
       font-size: 0.9rem;
       font-weight: 600;
       transition: all 0.2s ease;
       white-space: nowrap;
     }
 
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.82rem;
-    }
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; border-radius: 8px; }
+    .btn-lg { padding: 13px 24px; font-size: 0.96rem; }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #f5b942, #e09619);
+    .btn-primary {
+      background: linear-gradient(135deg, #f5b942, #e09112);
       color: #090c12;
-      box-shadow: 0 4px 20px rgba(245, 185, 66, 0.25);
+      box-shadow: 0 8px 26px rgba(245, 185, 66, 0.25);
     }
 
-    .btn-gold:hover {
+    .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 26px rgba(245, 185, 66, 0.38);
-      filter: brightness(1.05);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 30px rgba(245, 185, 66, 0.36);
     }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-strong);
+      color: var(--text-0);
     }
 
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.18);
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
-    .btn-cyan {
-      background: var(--cyan-glow);
+    .btn-soft {
+      background: var(--cyan-bg);
       border: 1px solid rgba(56, 189, 248, 0.3);
       color: var(--cyan);
     }
 
-    .btn-cyan:hover {
-      background: rgba(56, 189, 248, 0.22);
-    }
+    .btn-soft:hover { background: rgba(56, 189, 248, 0.2); }
 
     /* Hero */
     .hero {
-      padding: 64px 0 48px;
+      padding: 68px 0 48px;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.9fr;
-      gap: 36px;
-      align-items: center;
+    .hero-top {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 48px;
     }
 
-    .pill {
+    .release-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
+      gap: 10px;
+      padding: 6px 14px 6px 8px;
       border-radius: 999px;
-      background: var(--gold-glow);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-bright);
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 18px;
+      background: var(--bg-2);
+      border: 1px solid var(--line-strong);
+      font-size: 0.82rem;
+      color: var(--text-1);
+      margin-bottom: 22px;
+      transition: border-color 0.2s;
     }
 
-    .pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 8px var(--gold);
+    .release-pill:hover { border-color: var(--gold-line); }
+
+    .release-pill-tag {
+      background: var(--gold-bg);
+      color: var(--gold-2);
+      border: 1px solid var(--gold-line);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.76rem;
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
-      line-height: 1.15;
+      font-size: clamp(2.2rem, 4.8vw, 3.65rem);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 18px;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
     }
 
-    .hero h1 span {
-      background: linear-gradient(120deg, var(--gold-bright), var(--gold), var(--cyan));
+    .hero h1 .grad {
+      background: linear-gradient(115deg, #fff6d6 0%, var(--gold) 45%, var(--cyan) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .hero-desc {
-      color: var(--text-secondary);
-      font-size: 1.05rem;
-      max-width: 580px;
-      margin-bottom: 28px;
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--text-2);
+      max-width: 680px;
+      margin: 0 auto 30px;
     }
 
-    .hero-cta {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
-    .hero-meta {
+    .hero-note {
+      font-size: 0.83rem;
+      color: var(--text-3);
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      justify-content: center;
+      gap: 18px;
     }
 
-    .hero-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Status Panel */
-    .eco-panel {
-      background: linear-gradient(180deg, rgba(23, 30, 46, 0.92), rgba(17, 22, 34, 0.96));
-      border: 1px solid var(--border);
+    /* Interactive App Mockup */
+    .app-window {
+      background: linear-gradient(180deg, rgba(18, 24, 38, 0.96), rgba(10, 14, 22, 0.98));
+      border: 1px solid var(--line-strong);
       border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      position: relative;
       overflow: hidden;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65), 0 0 60px rgba(245, 185, 66, 0.07);
     }
 
-    .eco-panel::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--gold), var(--cyan));
-    }
-
-    .eco-header {
+    .app-titlebar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--line);
     }
 
-    .eco-title {
-      font-size: 0.95rem;
-      font-weight: 700;
+    .window-dots {
       display: flex;
-      align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .status-badge {
-      font-size: 0.75rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(52, 211, 153, 0.14);
-      color: var(--green);
-      border: 1px solid rgba(52, 211, 153, 0.25);
+    .window-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
     }
 
-    .repo-cards {
+    .window-dots span:nth-child(1) { background: #ef4444; }
+    .window-dots span:nth-child(2) { background: #f59e0b; }
+    .window-dots span:nth-child(3) { background: #10b981; }
+
+    .platform-tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.32);
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+    }
+
+    .plat-tab {
+      padding: 5px 13px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-2);
+      transition: 0.2s;
+    }
+
+    .plat-tab.active {
+      background: var(--gold);
+      color: #090c12;
+    }
+
+    .app-body {
+      display: grid;
+      grid-template-columns: 240px 1fr 290px;
+      min-height: 360px;
+    }
+
+    .app-sidebar {
+      padding: 18px;
+      border-right: 1px solid var(--line);
+      background: rgba(6, 8, 13, 0.35);
+    }
+
+    .app-side-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+      margin-bottom: 10px;
+    }
+
+    .game-nav-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin-bottom: 6px;
+      transition: 0.18s;
+      border: 1px solid transparent;
+    }
+
+    .game-nav-item:hover { background: rgba(255, 255, 255, 0.04); }
+    .game-nav-item.active {
+      background: var(--gold-bg);
+      border-color: var(--gold-line);
+    }
+
+    .game-nav-title { font-size: 0.86rem; font-weight: 600; }
+    .game-nav-meta { font-size: 0.74rem; color: var(--text-2); margin-top: 2px; }
+
+    .app-main {
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 16px;
     }
 
-    .repo-mini {
+    .game-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 13px 14px;
-      border-radius: var(--radius-md);
-      background: rgba(9, 12, 18, 0.55);
-      border: 1px solid var(--border);
-      transition: all 0.2s ease;
-    }
-
-    .repo-mini:hover {
-      border-color: rgba(245, 185, 66, 0.35);
-      background: rgba(255, 255, 255, 0.04);
-      transform: translateX(3px);
-    }
-
-    .repo-mini-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .repo-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .repo-icon.rel { background: var(--gold-glow); color: var(--gold); }
-    .repo-icon.sav { background: var(--cyan-glow); color: var(--cyan); }
-    .repo-icon.gui { background: rgba(52, 211, 153, 0.14); color: var(--green); }
-
-    .repo-mini h4 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .repo-mini p {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .repo-stat {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .repo-stat strong {
-      display: block;
-      color: var(--text-primary);
-      font-size: 0.86rem;
-    }
-
-    /* Section & Tabs */
-    .workspace {
-      padding: 24px 0 80px;
-    }
-
-    .tabs-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 24px;
       padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
     }
 
-    .tabs-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .progress-wrap {
+      min-width: 200px;
     }
 
-    .tab-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: var(--radius-sm);
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn:hover {
-      color: var(--text-primary);
-      background: var(--bg-elevated);
-    }
-
-    .tab-btn.active {
-      color: #090c12;
-      background: var(--gold);
-      border-color: var(--gold);
-      box-shadow: 0 4px 18px var(--gold-glow);
-    }
-
-    .tab-count {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      padding: 1px 7px;
+    .progress-bar {
+      height: 8px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.2);
-    }
-
-    .tab-btn:not(.active) .tab-count {
       background: rgba(255, 255, 255, 0.08);
-      color: var(--text-secondary);
+      overflow: hidden;
+      margin-top: 6px;
     }
 
-    .tab-pane {
-      display: none;
-      animation: fadeIn 0.22s ease;
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
+      border-radius: 999px;
+      transition: width 0.35s ease;
     }
 
-    .tab-pane.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cards & Lists */
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px;
-    }
-
-    .card-grid-2 {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-    }
-
-    .release-hero {
-      background: linear-gradient(135deg, rgba(245, 185, 66, 0.09), rgba(17, 22, 34, 0.95));
-      border: 1px solid var(--border-gold);
-    }
-
-    .release-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: var(--gold-glow);
-      color: var(--gold-bright);
-      border: 1px solid var(--border-gold);
-    }
-
-    .asset-list {
+    .ach-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 16px;
     }
 
-    .asset-item {
+    .ach-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: rgba(9, 12, 18, 0.65);
-      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
     }
 
-    .asset-info {
-      min-width: 0;
-    }
-
-    .asset-name {
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
+    .ach-badge {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
       font-weight: 600;
-      word-break: break-all;
+      flex-shrink: 0;
     }
 
-    .asset-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .ach-badge.done { background: var(--green-bg); color: var(--green); }
+    .ach-badge.todo { background: rgba(255, 255, 255, 0.06); color: var(--text-2); }
 
-    /* Search & Filter */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 240px;
-      max-width: 460px;
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 10px 14px 10px 40px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .search-input:focus {
-      border-color: var(--gold);
-    }
-
-    /* Saves Grid */
-    .saves-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 14px;
-    }
-
-    .save-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
+    .app-overlay-preview {
+      padding: 18px;
+      border-left: 1px solid var(--line);
+      background: rgba(245, 185, 66, 0.03);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      transition: all 0.2s ease;
+      gap: 14px;
     }
 
-    .save-card:hover {
-      border-color: rgba(56, 189, 248, 0.35);
-      background: var(--bg-elevated);
+    .overlay-card {
+      background: rgba(9, 12, 18, 0.88);
+      border: 1px solid var(--gold-line);
+      border-radius: 12px;
+      padding: 14px;
     }
 
-    .save-path {
-      font-size: 0.76rem;
-      color: var(--cyan);
-      font-family: var(--font-mono);
-      word-break: break-all;
+    /* Sections */
+    .section {
+      padding: 72px 0;
     }
 
-    .save-title {
-      font-size: 0.96rem;
-      font-weight: 600;
-      margin-top: 4px;
-      word-break: break-word;
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
     }
 
-    .save-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+    .section-kicker {
+      display: inline-block;
       font-size: 0.78rem;
-      color: var(--text-muted);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
     }
 
-    /* Guides Split Reader */
-    .guides-layout {
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-2);
+      font-size: 1rem;
+    }
+
+    /* Platform Bar */
+    .trust-strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(12, 16, 26, 0.55);
+      padding: 26px 0;
+    }
+
+    .trust-grid {
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: repeat(4, 1fr);
       gap: 18px;
-      align-items: start;
+      text-align: center;
     }
 
-    .guide-sidebar {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      max-height: 680px;
-      overflow-y: auto;
-      padding: 10px;
-    }
-
-    .guide-item {
-      width: 100%;
-      text-align: left;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
+    .trust-item strong {
       display: block;
-      transition: background 0.15s ease;
-      margin-bottom: 4px;
+      font-size: 1.05rem;
+      color: var(--text-0);
     }
 
-    .guide-item:hover {
-      background: rgba(255, 255, 255, 0.05);
+    .trust-item span {
+      font-size: 0.82rem;
+      color: var(--text-2);
     }
 
-    .guide-item.active {
-      background: var(--gold-glow);
-      border: 1px solid var(--border-gold);
+    /* Features Bento */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
-    .guide-item-title {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      word-break: break-word;
-    }
-
-    .guide-item-path {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      margin-top: 2px;
-      word-break: break-all;
-    }
-
-    .guide-reader {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+    .feat-card {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 26px;
-      min-height: 460px;
+      transition: all 0.25s ease;
     }
 
-    .guide-reader-header {
+    .feat-card:hover {
+      border-color: var(--gold-line);
+      transform: translateY(-3px);
+      background: var(--bg-2);
+    }
+
+    .feat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid var(--gold-line);
+    }
+
+    .feat-icon.cyan { background: var(--cyan-bg); color: var(--cyan); border-color: rgba(56, 189, 248, 0.3); }
+    .feat-icon.green { background: var(--green-bg); color: var(--green); border-color: rgba(52, 211, 153, 0.3); }
+
+    .feat-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feat-card p {
+      color: var(--text-2);
+      font-size: 0.91rem;
+    }
+
+    /* Official Workflow Diagrams Showcase */
+    .diagram-box {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .diagram-tabs {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .diag-btn {
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--bg-2);
+      color: var(--text-2);
+      border: 1px solid var(--line);
+      transition: 0.2s;
+    }
+
+    .diag-btn.active {
+      background: var(--gold);
+      color: #090c12;
+      border-color: var(--gold);
+    }
+
+    .diagram-frame {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .diagram-frame img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-2);
+    }
+
+    /* Ecosystem / Catalog */
+    .eco-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel-card {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .panel-header {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
     }
 
-    /* Markdown Content */
-    .markdown-body {
-      color: #cbd5e1;
-      font-size: 0.94rem;
-      line-height: 1.75;
-      word-break: break-word;
+    .tag-chip {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: var(--cyan-bg);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.25);
     }
 
-    .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
-      color: var(--text-primary);
-      margin: 1.4em 0 0.6em;
-      line-height: 1.3;
+    .mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0;
     }
-    .markdown-body h1:first-child, .markdown-body h2:first-child { margin-top: 0; }
-    .markdown-body h1 { font-size: 1.55rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    .markdown-body h2 { font-size: 1.25rem; color: var(--gold-bright); }
-    .markdown-body h3 { font-size: 1.06rem; }
-    .markdown-body p { margin-bottom: 0.9em; }
-    .markdown-body ul, .markdown-body ol { padding-left: 1.5em; margin-bottom: 1em; }
-    .markdown-body li { margin-bottom: 0.35em; }
-    .markdown-body a { color: var(--cyan); text-decoration: underline; }
-    .markdown-body blockquote {
-      border-left: 3px solid var(--gold);
-      padding: 8px 14px;
-      background: rgba(245, 185, 66, 0.06);
-      border-radius: 0 6px 6px 0;
-      margin: 1em 0;
-      color: var(--text-secondary);
-    }
-    .markdown-body code {
-      font-family: var(--font-mono);
-      font-size: 0.85em;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: var(--gold-bright);
-    }
-    .markdown-body pre {
-      background: #07090e;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      overflow-x: auto;
-      margin: 1em 0;
-    }
-    .markdown-body pre code {
-      background: none;
-      padding: 0;
-      color: #e2e8f0;
-    }
-    .markdown-body img {
-      max-width: 100%;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      margin: 10px 0;
-    }
-    .markdown-body hr {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 1.5em 0;
-    }
-    .markdown-body table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1em 0;
+
+    .mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-2);
+      border: 1px solid var(--line);
       font-size: 0.88rem;
     }
-    .markdown-body th, .markdown-body td {
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      text-align: left;
-    }
-    .markdown-body th {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-primary);
+
+    /* Download Center */
+    .download-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
     }
 
-    /* Empty & Loading */
-    .state-box {
-      text-align: center;
-      padding: 46px 20px;
-      color: var(--text-secondary);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-md);
-      background: rgba(17, 22, 34, 0.45);
+    .release-card {
+      background: linear-gradient(145deg, rgba(245, 185, 66, 0.08), var(--bg-1));
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
     }
 
-    .spinner {
-      width: 28px;
-      height: 28px;
-      border: 3px solid rgba(255, 255, 255, 0.12);
-      border-top-color: var(--gold);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin: 0 auto 12px;
+    .asset-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: rgba(6, 8, 13, 0.72);
+      border: 1px solid var(--line);
+      margin-top: 10px;
     }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .changelog-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      background: rgba(6, 8, 13, 0.55);
+      border: 1px solid var(--line);
+      max-height: 240px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      color: var(--text-1);
+      white-space: pre-wrap;
+    }
 
-    /* Achievement Unlocked Toast Demo */
-    .achievement-toast {
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--bg-1);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .faq-item h4 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--gold-2);
+    }
+
+    .faq-item p {
+      font-size: 0.9rem;
+      color: var(--text-2);
+    }
+
+    /* Modal (Auth / Register / Connect) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(2, 4, 9, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-1);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-2);
+      font-size: 1.1rem;
+    }
+
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-0);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      margin: 18px 0;
+    }
+
+    .modal-tab {
+      padding: 8px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+
+    .modal-tab.active {
+      background: var(--gold);
+      color: #090c12;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 9px;
+      background: var(--bg-0);
+      border: 1px solid var(--line-strong);
+      color: var(--text-0);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-input:focus { border-color: var(--gold); }
+
+    .notice-box {
+      padding: 11px 13px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      font-size: 0.8rem;
+      color: var(--text-1);
+      margin-bottom: 16px;
+    }
+
+    .form-msg {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--green);
+      display: none;
+    }
+
+    /* Toast */
+    .toast {
       position: fixed;
       right: 24px;
       bottom: 24px;
-      z-index: 100;
+      z-index: 150;
       display: flex;
       align-items: center;
       gap: 14px;
       padding: 14px 18px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #171e2e, #0d121c);
-      border: 1px solid var(--border-gold);
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65), 0 0 28px var(--gold-glow);
-      transform: translateY(130%);
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--bg-3), var(--bg-1));
+      border: 1px solid var(--gold-line);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      transform: translateY(140%);
       opacity: 0;
-      transition: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
-      max-width: 340px;
+      max-width: 350px;
     }
 
-    .achievement-toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    .toast-trophy {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold), #d97706);
-      color: #090c12;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .toast-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold-bright);
-      font-weight: 700;
-    }
-
-    .toast-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .toast-sub {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
+    .toast.show { transform: translateY(0); opacity: 1; }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0;
-      color: var(--text-muted);
-      font-size: 0.85rem;
+      border-top: 1px solid var(--line);
+      padding: 40px 0;
+      color: var(--text-3);
+      font-size: 0.86rem;
     }
 
-    .footer-inner {
+    .footer-grid {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      align-items: center;
+      gap: 18px;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
     }
 
-    .footer-links a:hover {
-      color: var(--gold-bright);
+    .footer-links a:hover { color: var(--gold-2); }
+
+    @media (max-width: 980px) {
+      .nav-menu { display: none; }
+      .app-body { grid-template-columns: 1fr; }
+      .app-sidebar, .app-overlay-preview { border: none; border-top: 1px solid var(--line); }
+      .trust-grid, .features-grid { grid-template-columns: 1fr 1fr; }
+      .eco-grid, .download-wrap, .faq-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 960px) {
-      .hero-grid, .card-grid-2, .guides-layout {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
-      .guide-sidebar {
-        max-height: 280px;
-      }
+    @media (max-width: 600px) {
+      .trust-grid, .features-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -891,13 +874,11 @@
 
   <!-- Navbar -->
   <header class="navbar">
-    <div class="container navbar-inner">
+    <div class="container nav-inner">
       <a href="#" class="brand">
-        <div class="brand-icon">
+        <div class="brand-mark">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
-            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
-            <path d="M4 22h16"/>
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/>
             <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
             <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
             <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
@@ -905,764 +886,673 @@
         </div>
         <div>
           Achievement Engine
-          <span class="brand-sub">成就引擎 · dxydjl0521-maker</span>
+          <small>全成就与奖杯攻略引擎</small>
         </div>
       </a>
 
-      <nav class="nav-links">
-        <a href="#workspace" class="nav-link" data-jump="releases">版本发布</a>
-        <a href="#workspace" class="nav-link" data-jump="saves">存档库</a>
-        <a href="#workspace" class="nav-link" data-jump="guides">攻略指南</a>
+      <nav class="nav-menu">
+        <a href="#features">核心功能</a>
+        <a href="#workflow">工作流程</a>
+        <a href="#community">社区生态</a>
+        <a href="#download">版本发布</a>
+        <a href="#faq">常见问题</a>
       </nav>
 
-      <div class="nav-actions">
-        <button id="refreshBtn" class="btn btn-ghost btn-sm" title="清除缓存并重新从 GitHub 拉取数据">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-          刷新数据
-        </button>
-        <a href="https://github.com/dxydjl0521-maker" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
-          GitHub
-        </a>
+      <div class="nav-right">
+        <button class="btn btn-outline btn-sm" id="openAuthBtn">登录 / 注册</button>
+        <a href="#download" id="navDownloadBtn" class="btn btn-primary btn-sm">下载 Windows 版</a>
       </div>
     </div>
   </header>
 
   <!-- Hero -->
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="pill">
-          <span class="pill-dot"></span>
-          开源成就生态 · Releases / Saves / Guides
-        </div>
-        <h1>为每一座奖杯打造的<br/><span>成就引擎</span></h1>
-        <p class="hero-desc">
-          Achievement Engine 将程序发布、游戏存档库与结构化成就攻略整合为一站式平台。本页面实时同步 GitHub 三大核心仓库，随时获取最新版本、检索所需存档并在线阅读图文攻略。
+    <div class="container">
+      <div class="hero-top">
+        <a href="#download" class="release-pill">
+          <span class="release-pill-tag" id="heroVersionTag">v0.8.5</span>
+          <span id="heroReleaseText">Windows 10 / 11 (64位) 公开版现已发布 · 查看更新日志 →</span>
+        </a>
+
+        <h1>
+          把游戏进度、攻略路线<br/>与<span class="grad">全成就解锁</span>放在一起
+        </h1>
+
+        <p class="hero-sub">
+          Achievement Engine 是专为全成就与白金奖杯玩家打造的 Windows 桌面工具。统一追踪 Steam、PlayStation 与 Epic 成就进度，搭配章节化图文攻略、游戏内悬浮窗与安全保护点社区存档，让每一次 100% 达成更加清晰高效。
         </p>
 
-        <div class="hero-cta">
-          <a id="heroDownloadBtn" href="#workspace" data-jump="releases" class="btn btn-gold">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span id="heroDownloadLabel">获取最新版本</span>
+        <div class="hero-actions">
+          <a id="heroDownloadBtn" href="#download" class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="heroDownloadLabel">下载安装程序 (.exe)</span>
           </a>
-          <a href="#workspace" data-jump="saves" class="btn btn-ghost">浏览存档库</a>
-          <a href="#workspace" data-jump="guides" class="btn btn-ghost">阅读攻略</a>
-          <button id="demoToastBtn" class="btn btn-cyan">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            测试成就弹窗
-          </button>
+          <a href="#features" class="btn btn-outline btn-lg">了解软件功能</a>
+          <button id="previewOverlayBtn" class="btn btn-soft btn-lg">触发解锁提示示例</button>
         </div>
 
-        <div class="hero-meta">
-          <span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            数据同步自 GitHub API
-          </span>
-          <span id="lastSyncText">正在连接仓库...</span>
+        <div class="hero-note">
+          <span>✓ 支持 Windows 10 / 11 (64-bit)</span>
+          <span>✓ Steam · PlayStation · Epic 三平台</span>
+          <span>✓ 浏览与下载社区资源免登录</span>
         </div>
       </div>
 
-      <!-- Ecosystem Live Panel -->
-      <div class="eco-panel">
-        <div class="eco-header">
-          <div class="eco-title">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            仓库生态实时概览
+      <!-- Interactive Desktop Client Showcase -->
+      <div class="app-window">
+        <div class="app-titlebar">
+          <div class="window-dots"><span></span><span></span><span></span></div>
+          <div style="font-size:0.8rem;color:var(--text-2);font-weight:600;">Achievement Engine Desktop · 交互界面预览</div>
+          <div class="platform-tabs" id="platTabs">
+            <button class="plat-tab active" data-plat="steam">Steam</button>
+            <button class="plat-tab" data-plat="psn">PlayStation</button>
+            <button class="plat-tab" data-plat="epic">Epic</button>
           </div>
-          <span class="status-badge" id="apiStatusBadge">GitHub Live</span>
         </div>
 
-        <div class="repo-cards">
-          <a href="https://github.com/dxydjl0521-maker/achievement-engine-releases" target="_blank" rel="noopener" class="repo-mini">
-            <div class="repo-mini-left">
-              <div class="repo-icon rel">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-              </div>
-              <div style="min-width:0">
-                <h4>achievement-engine-releases</h4>
-                <p>程序安装包、版本发布与更新日志</p>
-              </div>
-            </div>
-            <div class="repo-stat">
-              <strong id="statReleaseVer">--</strong>
-              <span id="statReleaseStars">★ --</span>
-            </div>
-          </a>
+        <div class="app-body">
+          <div class="app-sidebar">
+            <div class="app-side-label">我的游戏库（点击切换）</div>
+            <div id="mockGameList"></div>
+          </div>
 
-          <a href="https://github.com/dxydjl0521-maker/achievement-engine-saves" target="_blank" rel="noopener" class="repo-mini">
-            <div class="repo-mini-left">
-              <div class="repo-icon sav">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-              </div>
-              <div style="min-width:0">
-                <h4>achievement-engine-saves</h4>
-                <p>游戏全成就/关键节点存档仓库</p>
-              </div>
-            </div>
-            <div class="repo-stat">
-              <strong id="statSavesCount">-- 项</strong>
-              <span id="statSavesStars">★ --</span>
-            </div>
-          </a>
+          <div class="app-main" id="mockMain"></div>
 
-          <a href="https://github.com/dxydjl0521-maker/achievement-engine-guides" target="_blank" rel="noopener" class="repo-mini">
-            <div class="repo-mini-left">
-              <div class="repo-icon gui">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-              </div>
-              <div style="min-width:0">
-                <h4>achievement-engine-guides</h4>
-                <p>成就达成路线、条件说明与攻略文档</p>
+          <div class="app-overlay-preview">
+            <div>
+              <div class="app-side-label" style="color:var(--gold);">游戏内攻略悬浮窗</div>
+              <div class="overlay-card">
+                <div style="font-size:0.76rem;color:var(--gold-2);font-weight:700;margin-bottom:6px;">● 悬浮置顶中 · 快捷键可自定义</div>
+                <div style="font-size:0.9rem;font-weight:700;margin-bottom:6px;" id="overlayChapter">第 3 章：关键分支前存档提示</div>
+                <p style="font-size:0.8rem;color:var(--text-2);" id="overlayHint">
+                  边玩边看下一步要触发的成就条件，支持在游戏过程中唤出悬浮编辑窗随时补充文字和截图。
+                </p>
               </div>
             </div>
-            <div class="repo-stat">
-              <strong id="statGuidesCount">-- 篇</strong>
-              <span id="statGuidesStars">★ --</span>
+            <div style="font-size:0.78rem;color:var(--text-3);border-top:1px solid var(--line);padding-top:12px;">
+              社区存档联动：恢复前强制建立保护点，保障本地游戏存档安全。
             </div>
-          </a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Main Workspace -->
-  <main id="workspace" class="workspace container">
-    <div class="tabs-bar">
-      <div class="tabs-nav" role="tablist">
-        <button class="tab-btn active" data-tab="releases">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          版本发布 (Releases)
-          <span class="tab-count" id="countReleases">0</span>
-        </button>
-        <button class="tab-btn" data-tab="saves">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg>
-          存档库 (Saves)
-          <span class="tab-count" id="countSaves">0</span>
-        </button>
-        <button class="tab-btn" data-tab="guides">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          攻略百科 (Guides)
-          <span class="tab-count" id="countGuides">0</span>
-        </button>
+  <!-- Trust / Stats Strip -->
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <strong>Steam · PSN · Epic</strong>
+        <span>三平台成就与奖杯独立管理</span>
+      </div>
+      <div class="trust-item">
+        <strong id="stripReleaseCount">8+ 个公开版本</strong>
+        <span>持续迭代的 Windows 桌面体验</span>
+      </div>
+      <div class="trust-item">
+        <strong>.aesave 保护点机制</strong>
+        <span>校验 + 恢复前自动备份更安心</span>
+      </div>
+      <div class="trust-item">
+        <strong>JSON / CSV / HTML</strong>
+        <span>攻略与成就数据自由导出分享</span>
       </div>
     </div>
+  </div>
 
-    <!-- Tab 1: Releases -->
-    <section id="tab-releases" class="tab-pane active">
-      <div id="releasesContainer">
-        <div class="state-box"><div class="spinner"></div>正在从 GitHub 获取版本发布信息...</div>
+  <!-- Core Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Core Capabilities</span>
+        <h2>专为全成就猎人打磨的六大核心能力</h2>
+        <p>从多平台数据聚合、章节化攻略编写，到游戏内悬浮指引与社区存档流转，覆盖全成就攻略全周期。</p>
       </div>
-    </section>
 
-    <!-- Tab 2: Saves -->
-    <section id="tab-saves" class="tab-pane">
-      <div class="toolbar">
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="savesSearch" type="text" class="search-input" placeholder="搜索游戏名称、目录或存档文件名..." />
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>三平台成就与奖杯同步</h3>
+          <p>接入 Steam Web API、PlayStation PSN 授权与 Epic Legendary。不同平台的同名游戏分别独立显示，Steam 支持自动同步解锁进度。</p>
         </div>
-        <a href="https://github.com/dxydjl0521-maker/achievement-engine-saves" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
-          前往 Saves 仓库 →
-        </a>
-      </div>
-      <div id="savesContainer">
-        <div class="state-box"><div class="spinner"></div>正在扫描存档仓库文件树...</div>
-      </div>
-    </section>
 
-    <!-- Tab 3: Guides -->
-    <section id="tab-guides" class="tab-pane">
-      <div class="toolbar">
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="guidesSearch" type="text" class="search-input" placeholder="搜索攻略标题或文件路径..." />
+        <div class="feat-card">
+          <div class="feat-icon cyan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <h3>章节化图文攻略编辑器</h3>
+          <p>按章节规划通关路线，支持成就分类、备注、图文说明与拖拽排序。同款游戏可保存多份独立攻略（流程/收集/高难度），完成数随进度实时联动。</p>
         </div>
-        <a href="https://github.com/dxydjl0521-maker/achievement-engine-guides" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
-          前往 Guides 仓库 →
-        </a>
+
+        <div class="feat-card">
+          <div class="feat-icon green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+          </div>
+          <h3>游戏内悬浮阅读与悬浮编辑</h3>
+          <p>游玩时直接打开攻略悬浮窗对照下一步目标；遇到遗漏或技巧时，随时呼出悬浮编辑窗补充文字和截图，支持全套快捷键自定义。</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3>成就文本独立多语言切换</h3>
+          <p>软件界面语言（中文/English）与成就文本语言分离设置，可针对单个游戏切换用户译文、社区译文或平台原文，并支持导入自制译文。</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon cyan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>社区攻略与 .aesave 安全存档</h3>
+          <p>匿名免登录即可搜索预览并导入社区攻略与存档。恢复 `.aesave` 存档至游戏前，系统强制确认路径、退出游戏并建立恢复前保护点。</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon green">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <h3>多主题风格与全格式备份</h3>
+          <p>内置深/浅色主题与「霓虹 / 简约」双视觉风格。攻略可一键导出为可再导入的 JSON 或独立浏览器打开的 HTML，数据支持 CSV 导出。</p>
+        </div>
       </div>
-      <div id="guidesContainer">
-        <div class="state-box"><div class="spinner"></div>正在加载攻略列表...</div>
+    </div>
+  </section>
+
+  <!-- Official Diagrams Workflow -->
+  <section id="workflow" class="section" style="padding-top:20px;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Visual Architecture</span>
+        <h2>官方工作流程示意图（v0.8.5）</h2>
+        <p>直接同步自官方发布仓库的功能示意图，直观了解软件界面布局与社区运作方式。</p>
       </div>
-    </section>
-  </main>
+
+      <div class="diagram-box">
+        <div class="diagram-tabs" id="diagramTabs">
+          <button class="diag-btn active" data-img="overview.svg" data-cap="1. 总体使用流程：连接游戏平台 → 同步成就 → 编写或下载攻略 → 悬浮窗游玩辅助">总体使用流程</button>
+          <button class="diag-btn" data-img="guide-workspace.svg" data-cap="2. 攻略工作区布局：章节结构导航、成就解锁状态实时联动与图文编辑区">攻略阅读与工作区</button>
+          <button class="diag-btn" data-img="community-flow.svg" data-cap="3. 社区攻略机制：匿名浏览下载，GitHub 授权投稿新建/更新系列并经审核发布">社区攻略投稿与审核</button>
+          <button class="diag-btn" data-img="backup-share.svg" data-cap="4. 备份与分享方式：支持 JSON 完整攻略备份、独立 HTML 攻略网页及 CSV 数据导出">备份与多格式分享</button>
+        </div>
+
+        <div class="diagram-frame">
+          <img id="diagramImg" src="https://raw.githubusercontent.com/dxydjl0521-maker/achievement-engine-releases/main/images/v0.8.5/overview.svg" alt="Achievement Engine 功能示意图" />
+        </div>
+        <p class="diagram-caption" id="diagramCaption">1. 总体使用流程：连接游戏平台 → 同步成就 → 编写或下载攻略 → 悬浮窗游玩辅助</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Ecosystem -->
+  <section id="community" class="section" style="padding-top:20px;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Community Ecosystem</span>
+        <h2>无服务器社区攻略与存档生态</h2>
+        <p>基于 GitHub 开放协作驱动：玩家在软件内即可一键检索导入，投稿通过自动化校验与维护者审核后公开收录。</p>
+      </div>
+
+      <div class="eco-grid">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>社区攻略库 (Guides)</h3>
+            <span class="tag-chip" id="guidesBadge">CC BY-NC-SA 4.0</span>
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-2);">
+            支持同款游戏多份独立攻略系列，可自由下载并导入本地继续二次编辑；投稿支持「新建攻略」或「更新已有系列」（单包 ≤ 500MB）。
+          </p>
+          <div class="mini-list" id="guidesHighlightList">
+            <div class="mini-row"><span>Dishonored 2 - 全成就攻略</span><span style="color:var(--gold-2);">官方示例包</span></div>
+            <div class="mini-row"><span>Kingdom Come: Deliverance II - 全成就攻略</span><span style="color:var(--gold-2);">官方示例包</span></div>
+            <div class="mini-row"><span>Metro Exodus Enhanced Edition - 全成就攻略</span><span style="color:var(--gold-2);">官方示例包</span></div>
+          </div>
+          <a href="https://github.com/dxydjl0521-maker/achievement-engine-guides" target="_blank" rel="noopener" class="btn btn-outline btn-sm">查看社区攻略仓库 →</a>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>社区存档库 (Saves · .aesave)</h3>
+            <span class="tag-chip" id="savesBadge" style="background:var(--green-bg);color:var(--green);border-color:rgba(52,211,153,0.3);">保护点机制</span>
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-2);">
+            独立的 Steam 成就存档资源目录，二进制 `.aesave` 包统一托管于 Release，系统自动存档支持来源校验自动收录，手动包经严格隐私扫描审核。
+          </p>
+          <div class="mini-list" id="savesCatalogPreview">
+            <div class="mini-row"><span>正在读取已收录存档目录...</span><span>--</span></div>
+          </div>
+          <a href="https://github.com/dxydjl0521-maker/achievement-engine-saves" target="_blank" rel="noopener" class="btn btn-outline btn-sm">查看社区存档仓库 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Release & Download Center -->
+  <section id="download" class="section" style="padding-top:20px;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Download Center</span>
+        <h2>获取 Achievement Engine 桌面版</h2>
+        <p>实时同步官方 Release 发布通道，始终为您提供最新、安全的 Windows 64 位安装程序。</p>
+      </div>
+
+      <div class="download-wrap" id="downloadContainer">
+        <div class="release-card">
+          <div style="color:var(--text-2);">正在连接 GitHub Releases 获取最新版本...</div>
+        </div>
+        <div class="panel-card">
+          <h3>系统要求与安装说明</h3>
+          <p style="font-size:0.9rem;color:var(--text-2);margin-top:10px;">
+            系统要求：<strong>Windows 10 或 Windows 11（64 位）</strong>。<br/><br/>
+            下载类似 <code>Achievement Engine Setup 0.8.5.exe</code> 的安装程序后直接双击安装即可使用。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section" style="padding-top:20px;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">FAQ</span>
+        <h2>常见问题解答</h2>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>必须注册或登录 GitHub 才能用吗？</h4>
+          <p>不需要。同步本地/平台成就、编写管理攻略、以及匿名浏览和下载社区攻略/存档均无需登录 GitHub；仅在向社区投稿分享自己的攻略或存档时，才需要通过 GitHub 授权登录。</p>
+        </div>
+        <div class="faq-item">
+          <h4>游戏或成就在软件里没有显示怎么办？</h4>
+          <p>请确认对应平台已完成连接并同步。Steam 用户还需在个人资料隐私设置中将“游戏详情”设为公开，并检查 Steam Web API Key 是否填写正确。</p>
+        </div>
+        <div class="faq-item">
+          <h4>为什么部分 Epic 游戏没有成就数据？</h4>
+          <p>Epic 平台并未为全部游戏提供可外部读取的成就接口；这类游戏仍可正常显示在您的游戏库中，但暂时没有可同步的成就资料。</p>
+        </div>
+        <div class="faq-item">
+          <h4>使用社区存档会覆盖丢失我自己的存档吗？</h4>
+          <p>下载存档时默认仅导入软件的本地社区库，不会直接覆盖游戏文件。恢复至游戏前，软件会强制要求确认路径、退出游戏并自动为您建立“恢复前保护点”。</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Footer -->
   <footer>
-    <div class="container footer-inner">
+    <div class="container footer-grid">
       <div>
-        <strong>Achievement Engine · 成就引擎</strong> — Built for <code>dxydjl0521-maker</code>
+        <strong style="color:var(--text-1);">Achievement Engine · 成就引擎</strong>
+        <div style="margin-top:4px;">由 dxydjl0521-maker 构建与维护 · 与 Steam / PlayStation / Epic 无官方关联</div>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/dxydjl0521-maker/achievement-engine-releases" target="_blank" rel="noopener">Releases 仓库</a>
-        <a href="https://github.com/dxydjl0521-maker/achievement-engine-saves" target="_blank" rel="noopener">Saves 仓库</a>
-        <a href="https://github.com/dxydjl0521-maker/achievement-engine-guides" target="_blank" rel="noopener">Guides 仓库</a>
+        <a href="https://github.com/dxydjl0521-maker/achievement-engine-releases" target="_blank" rel="noopener">软件发布仓库</a>
+        <a href="https://github.com/dxydjl0521-maker/achievement-engine-saves" target="_blank" rel="noopener">社区存档仓库</a>
+        <a href="https://github.com/dxydjl0521-maker/achievement-engine-guides" target="_blank" rel="noopener">社区攻略仓库</a>
+        <a href="https://github.com/dxydjl0521-maker/achievement-engine-releases/issues" target="_blank" rel="noopener">问题反馈 (Issues)</a>
       </div>
     </div>
   </footer>
 
-  <!-- Achievement Unlocked Toast -->
-  <div id="achievementToast" class="achievement-toast" aria-live="polite">
-    <div class="toast-trophy">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/>
-        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
-      </svg>
+  <!-- Auth / Register / Platform Connect Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" id="closeAuthBtn" aria-label="关闭">✕</button>
+      <h3 style="font-size:1.25rem;font-weight:700;">账号与平台接入中心</h3>
+      <p style="font-size:0.84rem;color:var(--text-2);margin-top:4px;">管理云端账号或了解客户端内的第三方授权方式</p>
+
+      <div class="modal-tabs" id="modalTabs">
+        <button class="modal-tab active" data-mtab="login">账号登录</button>
+        <button class="modal-tab" data-mtab="register">注册账号</button>
+        <button class="modal-tab" data-mtab="client">客户端接入</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="notice-box">
+          界面预览：当前桌面端以本地数据 + GitHub 社区授权运行；如需启用独立商业云账号，可在此处对接后端认证服务。
+        </div>
+        <div class="form-group">
+          <label>邮箱 / 用户名</label>
+          <input type="email" class="form-input" placeholder="name@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>密码</label>
+          <input type="password" class="form-input" placeholder="请输入密码" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">登录 Achievement Engine</button>
+        <div class="form-msg" id="loginMsg">✓ 表单校验通过！当前为静态演示页面，接入后端 Auth API 后即可完成真实登录。</div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" style="display:none;">
+        <div class="notice-box">
+          注册界面模板：支持邮箱验证与个人云端配置同步扩展（需配合后端接口使用）。
+        </div>
+        <div class="form-group">
+          <label>昵称</label>
+          <input type="text" class="form-input" placeholder="例如：TrophyHunter" required />
+        </div>
+        <div class="form-group">
+          <label>邮箱地址</label>
+          <input type="email" class="form-input" placeholder="name@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>设置密码（至少 8 位）</label>
+          <input type="password" class="form-input" minlength="8" placeholder="至少 8 位字符" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">立即注册账号</button>
+        <div class="form-msg" id="registerMsg">✓ 注册表单校验通过！部署后端服务后即可写入账号并发送激活邮件。</div>
+      </form>
+
+      <!-- Client Connect Guide -->
+      <div id="clientConnectPane" style="display:none;font-size:0.86rem;color:var(--text-1);">
+        <div class="mini-row" style="margin-bottom:10px;">
+          <div><strong>Steam 成就同步</strong><div style="font-size:0.76rem;color:var(--text-2);">需 Steam Web API Key + 公开游戏详情</div></div>
+          <a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener" class="btn btn-outline btn-sm">申请 Key</a>
+        </div>
+        <div class="mini-row" style="margin-bottom:10px;">
+          <div><strong>PlayStation 奖杯</strong><div style="font-size:0.76rem;color:var(--text-2);">在软件登录页完成 PSN 授权连接</div></div>
+          <span class="tag-chip">客户端内授权</span>
+        </div>
+        <div class="mini-row" style="margin-bottom:10px;">
+          <div><strong>Epic 游戏库</strong><div style="font-size:0.76rem;color:var(--text-2);">通过 Legendary 登录并同步支持的游戏</div></div>
+          <a href="https://github.com/derrod/legendary" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Legendary</a>
+        </div>
+        <div class="mini-row">
+          <div><strong>社区投稿授权</strong><div style="font-size:0.76rem;color:var(--text-2);">投稿攻略/存档时通过 GitHub OAuth 授权</div></div>
+          <a href="https://github.com/login" target="_blank" rel="noopener" class="btn btn-outline btn-sm">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <div class="brand-mark" style="background:linear-gradient(135deg,#f5b942,#d97706);color:#090c12;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
     </div>
     <div>
-      <div class="toast-label">成就已解锁 · Achievement Unlocked</div>
-      <div class="toast-title" id="toastTitle">引擎启动！</div>
-      <div class="toast-sub" id="toastSub">欢迎访问 Achievement Engine 官方中心</div>
+      <div style="font-size:0.72rem;color:var(--gold-2);font-weight:700;letter-spacing:0.06em;">成就已解锁 · ACHIEVEMENT UNLOCKED</div>
+      <div style="font-size:0.94rem;font-weight:700;" id="toastTitle">白金之路启程</div>
+      <div style="font-size:0.78rem;color:var(--text-2);" id="toastSub">悬浮窗实时追踪已就绪</div>
     </div>
   </div>
 
   <script>
     const OWNER = "dxydjl0521-maker";
-    const REPOS = {
-      releases: "achievement-engine-releases",
-      saves: "achievement-engine-saves",
-      guides: "achievement-engine-guides"
+    const REL_REPO = "achievement-engine-releases";
+
+    // 1. 交互式客户端预览数据
+    const MOCK_DATA = {
+      steam: [
+        {
+          name: "Dishonored 2",
+          progress: 86,
+          unlocked: "44 / 51 成就",
+          chapter: "第 6 章：沙尘区 · 幽灵与零击杀提示",
+          hint: "进入皇家美术馆前建议手动备份保护点，先完成「干净的手」路线再读取分支解锁混乱度成就。",
+          achs: [
+            { title: "干净的手 (Clean Hands)", desc: "在不杀死任何人的情况下完成游戏", done: true },
+            { title: "幽灵 (Shadow)", desc: "在不被发现的情况下完成游戏", done: true },
+            { title: "血肉与钢铁 (Flesh and Steel)", desc: "不使用任何超自然能力完成游戏", done: false }
+          ]
+        },
+        {
+          name: "Kingdom Come: Deliverance II",
+          progress: 62,
+          unlocked: "31 / 50 成就",
+          chapter: "支线阶段：库滕贝格前置易错过奖杯",
+          hint: "触发主线攻城事件前，务必先完成炼金与铁匠委托线，避免部分 NPC 离场。",
+          achs: [
+            { title: "新起点", desc: "完成序章并抵达特罗斯基地区", done: true },
+            { title: "博学多识", desc: "提升各项技能并阅读全部关键典籍", done: false }
+          ]
+        }
+      ],
+      psn: [
+        {
+          name: "Metro Exodus Enhanced Edition",
+          progress: 92,
+          unlocked: "45 / 49 奖杯 (含白金)",
+          chapter: "第 4 幕：里海 · 道德点收集路线",
+          hint: "注意保持全部队友存活以解锁好结局奖杯，已完成章节可随时标记进度。",
+          achs: [
+            { title: "白金奖杯 · Exodus", desc: "收集全部 Metro Exodus 奖杯", done: false },
+            { title: "铁人模式", desc: "在铁人模式下完成整个故事流程", done: true }
+          ]
+        }
+      ],
+      epic: [
+        {
+          name: "Epic 游戏库 (via Legendary)",
+          progress: 100,
+          unlocked: "18 / 18 成就",
+          chapter: "已连接 Legendary 本地授权",
+          hint: "不同平台的同名游戏将独立展示，注：Epic 部分游戏平台侧未提供可读取成就。",
+          achs: [
+            { title: "全平台库聚合", desc: "已完成游戏列表与可用成就同步", done: true },
+            { title: "HTML / JSON 导出就绪", desc: "可导出独立 HTML 攻略或 CSV 记录", done: true }
+          ]
+        }
+      ]
     };
 
-    const CACHE_KEY = "ae_github_cache_v1";
-    const CACHE_TTL = 10 * 60 * 1000; // 10分钟缓存
+    let curPlat = "steam";
+    let curGameIdx = 0;
 
-    const state = {
-      releasesInfo: null,
-      releases: [],
-      readmeHtml: "",
-      savesInfo: null,
-      savesFiles: [],
-      savesBranch: "main",
-      guidesInfo: null,
-      guidesFiles: [],
-      guidesBranch: "main",
-      activeGuidePath: null
-    };
+    function renderMockClient() {
+      const list = MOCK_DATA[curPlat];
+      const game = list[curGameIdx] || list[0];
 
-    // 工具函数
-    function escapeHtml(str = "") {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function formatBytes(bytes) {
-      if (!bytes && bytes !== 0) return "";
-      if (bytes < 1024) return bytes + " B";
-      const units = ["KB", "MB", "GB"];
-      let u = -1;
-      let val = bytes;
-      do {
-        val /= 1024;
-        u++;
-      } while (val >= 1024 && u < units.length - 1);
-      return val.toFixed(1) + " " + units[u];
-    }
-
-    function formatDate(iso) {
-      if (!iso) return "";
-      const d = new Date(iso);
-      return d.toLocaleDateString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" });
-    }
-
-    function encodePath(path) {
-      return path.split("/").map(encodeURIComponent).join("/");
-    }
-
-    function decodeBase64Utf8(b64) {
-      const bin = atob(b64.replace(/\s/g, ""));
-      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-      return new TextDecoder("utf-8").decode(bytes);
-    }
-
-    // 安全轻量级 Markdown 渲染器
-    function renderMarkdown(md = "", baseRawUrl = "") {
-      if (!md.trim()) return "<p>暂无内容。</p>";
-
-      const codeBlocks = [];
-      let text = md.replace(/\r\n/g, "\n");
-
-      // 提取代码块防止内部被转换
-      text = text.replace(/```([\w-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
-        const idx = codeBlocks.length;
-        codeBlocks.push(`<pre><code>${escapeHtml(code.trimEnd())}</code></pre>`);
-        return `\n@@CODEBLOCK_${idx}@@\n`;
-      });
-
-      text = escapeHtml(text);
-
-      // 行内代码
-      text = text.replace(/`([^`\n]+)`/g, "<code>$1</code>");
-
-      // 图片 ![alt](url)
-      text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
-        let src = url.trim();
-        if (baseRawUrl && !/^https?:\/\//i.test(src) && !src.startsWith("data:")) {
-          src = baseRawUrl + src.replace(/^\.?\//, "");
-        }
-        return `<img src="${escapeHtml(src)}" alt="${alt}" loading="lazy" />`;
-      });
-
-      // 链接 [text](url)
-      text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
-        const href = url.trim();
-        if (/^(https?:\/\/|#|\/)/i.test(href)) {
-          return `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
-        }
-        if (baseRawUrl) {
-          return `<a href="${baseRawUrl + href.replace(/^\.?\//, "")}" target="_blank" rel="noopener">${label}</a>`;
-        }
-        return label;
-      });
-
-      // 标题 / 引用 / 分隔线 / 列表按行处理
-      const lines = text.split("\n");
-      const out = [];
-      let inUl = false;
-      let inOl = false;
-
-      const closeLists = () => {
-        if (inUl) { out.push("</ul>"); inUl = false; }
-        if (inOl) { out.push("</ol>"); inOl = false; }
-      };
-
-      for (let line of lines) {
-        if (/^@@CODEBLOCK_(\d+)@@$/.test(line.trim())) {
-          closeLists();
-          out.push(line.trim());
-          continue;
-        }
-        if (/^---+$/.test(line.trim())) {
-          closeLists();
-          out.push("<hr />");
-          continue;
-        }
-        const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
-        if (hMatch) {
-          closeLists();
-          const lvl = hMatch[1].length;
-          out.push(`<h${lvl}>${inlineFormat(hMatch[2])}</h${lvl}>`);
-          continue;
-        }
-        const bqMatch = line.match(/^&gt;\s?(.*)$/);
-        if (bqMatch) {
-          closeLists();
-          out.push(`<blockquote>${inlineFormat(bqMatch[1])}</blockquote>`);
-          continue;
-        }
-        const ulMatch = line.match(/^\s*[-*+]\s+(.+)$/);
-        if (ulMatch) {
-          if (inOl) { out.push("</ol>"); inOl = false; }
-          if (!inUl) { out.push("<ul>"); inUl = true; }
-          out.push(`<li>${inlineFormat(ulMatch[1])}</li>`);
-          continue;
-        }
-        const olMatch = line.match(/^\s*\d+\.\s+(.+)$/);
-        if (olMatch) {
-          if (inUl) { out.push("</ul>"); inUl = false; }
-          if (!inOl) { out.push("<ol>"); inOl = true; }
-          out.push(`<li>${inlineFormat(olMatch[1])}</li>`);
-          continue;
-        }
-        if (line.trim() === "") {
-          closeLists();
-          continue;
-        }
-        closeLists();
-        out.push(`<p>${inlineFormat(line)}</p>`);
-      }
-      closeLists();
-
-      let html = out.join("\n");
-      codeBlocks.forEach((block, i) => {
-        html = html.replace(`@@CODEBLOCK_${i}@@`, block);
-      });
-      return html;
-    }
-
-    function inlineFormat(str) {
-      return str
-        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*([^*]+)\*/g, "<em>$1</em>");
-    }
-
-    async function fetchJson(url) {
-      const res = await fetch(url, {
-        headers: { "Accept": "application/vnd.github+json" }
-      });
-      if (!res.ok) {
-        const err = new Error(`HTTP ${res.status}`);
-        err.status = res.status;
-        throw err;
-      }
-      return res.json();
-    }
-
-    // 成就弹窗触发
-    let toastTimer = null;
-    function showAchievementToast(title, sub) {
-      const toast = document.getElementById("achievementToast");
-      document.getElementById("toastTitle").textContent = title;
-      document.getElementById("toastSub").textContent = sub;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 3800);
-    }
-
-    document.getElementById("demoToastBtn").addEventListener("click", () => {
-      showAchievementToast("初窥门径 · First Spark", "Achievement Engine 通知预览已触发");
-    });
-
-    // Tab 切换与锚点跳转
-    function activateTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
-      document.querySelectorAll(".tab-pane").forEach(pane => {
-        pane.classList.toggle("active", pane.id === `tab-${tabName}`);
-      });
-    }
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => activateTab(btn.dataset.tab));
-    });
-
-    document.querySelectorAll("[data-jump]").forEach(el => {
-      el.addEventListener("click", () => {
-        activateTab(el.dataset.jump);
-      });
-    });
-
-    // 渲染 Releases
-    function renderReleases() {
-      const container = document.getElementById("releasesContainer");
-      const releases = state.releases;
-      document.getElementById("countReleases").textContent = releases.length;
-
-      if (!releases.length) {
-        container.innerHTML = `
-          <div class="card-grid-2">
-            <div class="card">
-              <h3>暂无正式 Release 发布</h3>
-              <p style="color:var(--text-secondary);margin:10px 0 18px;">
-                仓库 <code>${REPOS.releases}</code> 目前还没有发布正式版本，你可以前往仓库查看最新构建或源码。
-              </p>
-              <a class="btn btn-gold btn-sm" href="https://github.com/${OWNER}/${REPOS.releases}" target="_blank" rel="noopener">前往 Releases 仓库</a>
-            </div>
-            <div class="card">
-              <h3 style="margin-bottom:12px;">项目 README</h3>
-              <div class="markdown-body">${state.readmeHtml || "<p>暂无 README 内容。</p>"}</div>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      const latest = releases[0];
-      const latestTag = latest.tag_name || latest.name || "Latest";
-      document.getElementById("statReleaseVer").textContent = latestTag;
-      document.getElementById("heroDownloadLabel").textContent = `下载 ${latestTag}`;
-
-      const primaryAsset = latest.assets && latest.assets[0];
-      if (primaryAsset) {
-        const btn = document.getElementById("heroDownloadBtn");
-        btn.href = primaryAsset.browser_download_url;
-        btn.setAttribute("target", "_blank");
-        btn.removeAttribute("data-jump");
-      }
-
-      const assetsHtml = (latest.assets && latest.assets.length)
-        ? latest.assets.map(a => `
-            <div class="asset-item">
-              <div class="asset-info">
-                <div class="asset-name">${escapeHtml(a.name)}</div>
-                <div class="asset-meta">${formatBytes(a.size)} · 下载 ${a.download_count ?? 0} 次</div>
-              </div>
-              <a href="${a.browser_download_url}" target="_blank" rel="noopener" class="btn btn-gold btn-sm">下载</a>
-            </div>
-          `).join("")
-        : `<p style="color:var(--text-muted);font-size:0.86rem;margin-top:10px;">该版本未上传附件，请直接下载源码压缩包。</p>`;
-
-      const historyHtml = releases.slice(1, 6).map(r => `
-        <div class="asset-item">
-          <div class="asset-info">
-            <div class="asset-name">${escapeHtml(r.name || r.tag_name)}</div>
-            <div class="asset-meta">发布于 ${formatDate(r.published_at)} · ${(r.assets || []).length} 个文件</div>
-          </div>
-          <a href="${r.html_url}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">查看</a>
-        </div>
+      document.getElementById("mockGameList").innerHTML = list.map((g, i) => `
+        <button class="game-nav-item ${i === curGameIdx ? "active" : ""}" data-gidx="${i}">
+          <div class="game-nav-title">${g.name}</div>
+          <div class="game-nav-meta">${g.unlocked}</div>
+        </button>
       `).join("");
 
-      container.innerHTML = `
-        <div class="card-grid-2">
-          <div class="card release-hero">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-              <span class="release-tag">最新版本 · ${escapeHtml(latestTag)}</span>
-              <span style="font-size:0.82rem;color:var(--text-secondary);">发布于 ${formatDate(latest.published_at)}</span>
-            </div>
-            <h2 style="margin:14px 0 10px;font-size:1.35rem;">${escapeHtml(latest.name || latestTag)}</h2>
-            <div class="markdown-body" style="max-height:320px;overflow-y:auto;padding-right:6px;">
-              ${renderMarkdown(latest.body || "本次发布暂无更新说明。")}
-            </div>
-            <h4 style="margin-top:18px;font-size:0.9rem;color:var(--gold-bright);">可下载文件</h4>
-            <div class="asset-list">${assetsHtml}</div>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:20px;">
-            <div class="card">
-              <h3 style="margin-bottom:12px;font-size:1.05rem;">项目说明 (README)</h3>
-              <div class="markdown-body" style="max-height:340px;overflow-y:auto;padding-right:6px;">
-                ${state.readmeHtml || "<p>暂无 README。</p>"}
-              </div>
-            </div>
-            ${releases.length > 1 ? `
-              <div class="card">
-                <h3 style="margin-bottom:10px;font-size:1.05rem;">历史版本</h3>
-                <div class="asset-list">${historyHtml}</div>
-              </div>
-            ` : ""}
-          </div>
-        </div>
-      `;
-    }
-
-    // 渲染 Saves
-    function renderSaves(filter = "") {
-      const container = document.getElementById("savesContainer");
-      const files = state.savesFiles.filter(f =>
-        !f.path.startsWith(".") && f.path.toLowerCase() !== "readme.md" && f.path.toLowerCase() !== "license"
-      );
-      document.getElementById("countSaves").textContent = files.length;
-      document.getElementById("statSavesCount").textContent = `${files.length} 项`;
-
-      const q = filter.trim().toLowerCase();
-      const filtered = q ? files.filter(f => f.path.toLowerCase().includes(q)) : files;
-
-      if (!files.length) {
-        container.innerHTML = `
-          <div class="state-box">
-            <p>存档仓库 <code>${REPOS.saves}</code> 暂无可展示的文件。</p>
-            <a class="btn btn-ghost btn-sm" style="margin-top:14px;" href="https://github.com/${OWNER}/${REPOS.saves}" target="_blank" rel="noopener">前往 GitHub 查看</a>
-          </div>
-        `;
-        return;
-      }
-
-      if (!filtered.length) {
-        container.innerHTML = `<div class="state-box">未找到包含 “${escapeHtml(filter)}” 的存档文件。</div>`;
-        return;
-      }
-
-      container.innerHTML = `
-        <div class="saves-grid">
-          ${filtered.slice(0, 120).map(f => {
-            const parts = f.path.split("/");
-            const fileName = parts.pop();
-            const folder = parts.join(" / ") || "根目录";
-            const rawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPOS.saves}/${state.savesBranch}/${encodePath(f.path)}`;
-            const ghUrl = `https://github.com/${OWNER}/${REPOS.saves}/blob/${state.savesBranch}/${encodePath(f.path)}`;
-            return `
-              <div class="save-card">
-                <div>
-                  <div class="save-path">${escapeHtml(folder)}</div>
-                  <div class="save-title">${escapeHtml(fileName)}</div>
-                </div>
-                <div class="save-footer">
-                  <span>${formatBytes(f.size)}</span>
-                  <div style="display:flex;gap:8px;">
-                    <a href="${ghUrl}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">详情</a>
-                    <a href="${rawUrl}" download="${escapeHtml(fileName)}" target="_blank" rel="noopener" class="btn btn-cyan btn-sm">下载</a>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `;
-    }
-
-    // 渲染 Guides
-    function renderGuides(filter = "") {
-      const container = document.getElementById("guidesContainer");
-      const files = state.guidesFiles.filter(f =>
-        /\.(md|markdown|txt)$/i.test(f.path) && !f.path.startsWith(".")
-      );
-      document.getElementById("countGuides").textContent = files.length;
-      document.getElementById("statGuidesCount").textContent = `${files.length} 篇`;
-
-      const q = filter.trim().toLowerCase();
-      const filtered = q ? files.filter(f => f.path.toLowerCase().includes(q)) : files;
-
-      if (!files.length) {
-        container.innerHTML = `
-          <div class="state-box">
-            <p>攻略仓库 <code>${REPOS.guides}</code> 暂无 Markdown/文本攻略文档。</p>
-            <a class="btn btn-ghost btn-sm" style="margin-top:14px;" href="https://github.com/${OWNER}/${REPOS.guides}" target="_blank" rel="noopener">前往 GitHub 查看</a>
-          </div>
-        `;
-        return;
-      }
-
-      if (!state.activeGuidePath || !filtered.some(f => f.path === state.activeGuidePath)) {
-        state.activeGuidePath = filtered[0]?.path || null;
-      }
-
-      container.innerHTML = `
-        <div class="guides-layout">
-          <div class="guide-sidebar" id="guideList">
-            ${filtered.length ? filtered.map(f => {
-              const name = f.path.split("/").pop().replace(/\.(md|markdown|txt)$/i, "");
-              const active = f.path === state.activeGuidePath ? "active" : "";
-              return `
-                <button class="guide-item ${active}" data-guide-path="${escapeHtml(f.path)}">
-                  <div class="guide-item-title">${escapeHtml(name)}</div>
-                  <div class="guide-item-path">${escapeHtml(f.path)}</div>
-                </button>
-              `;
-            }).join("") : `<div style="padding:16px;color:var(--text-muted);font-size:0.86rem;">无匹配攻略</div>`}
-          </div>
-
-          <div class="guide-reader" id="guideReader">
-            <div class="state-box"><div class="spinner"></div>正在加载攻略内容...</div>
-          </div>
-        </div>
-      `;
-
-      document.querySelectorAll(".guide-item").forEach(btn => {
+      document.querySelectorAll(".game-nav-item").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.activeGuidePath = btn.dataset.guidePath;
-          document.querySelectorAll(".guide-item").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          loadGuideContent(state.activeGuidePath);
+          curGameIdx = Number(btn.dataset.gidx);
+          renderMockClient();
         });
       });
 
-      if (state.activeGuidePath) {
-        loadGuideContent(state.activeGuidePath);
-      }
-    }
-
-    async function loadGuideContent(path) {
-      const reader = document.getElementById("guideReader");
-      if (!reader) return;
-      reader.innerHTML = `<div class="state-box"><div class="spinner"></div>正在读取 ${escapeHtml(path)} ...</div>`;
-
-      const rawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPOS.guides}/${state.guidesBranch}/${encodePath(path)}`;
-      const ghUrl = `https://github.com/${OWNER}/${REPOS.guides}/blob/${state.guidesBranch}/${encodePath(path)}`;
-      const dir = path.includes("/") ? path.slice(0, path.lastIndexOf("/") + 1) : "";
-      const baseRawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPOS.guides}/${state.guidesBranch}/${encodePath(dir)}`;
-
-      try {
-        const res = await fetch(rawUrl);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const md = await res.text();
-        const title = path.split("/").pop().replace(/\.(md|markdown|txt)$/i, "");
-        reader.innerHTML = `
-          <div class="guide-reader-header">
-            <div>
-              <h2 style="font-size:1.3rem;">${escapeHtml(title)}</h2>
-              <div style="font-size:0.78rem;color:var(--text-muted);font-family:var(--font-mono);">${escapeHtml(path)}</div>
+      document.getElementById("mockMain").innerHTML = `
+        <div class="game-banner">
+          <div>
+            <div style="font-size:1.15rem;font-weight:700;">${game.name}</div>
+            <div style="font-size:0.82rem;color:var(--text-2);">${curPlat.toUpperCase()} · 已同步成就与章节攻略</div>
+          </div>
+          <div class="progress-wrap">
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+              <span style="color:var(--text-2);">完成进度</span>
+              <strong style="color:var(--gold-2);">${game.progress}%</strong>
             </div>
-            <a href="${ghUrl}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">在 GitHub 编辑/查看</a>
+            <div class="progress-bar"><div class="progress-fill" style="width:${game.progress}%"></div></div>
           </div>
-          <div class="markdown-body">${renderMarkdown(md, baseRawUrl)}</div>
-        `;
-      } catch (e) {
-        reader.innerHTML = `
-          <div class="state-box">
-            <p>无法加载该攻略（${escapeHtml(e.message)}）。</p>
-            <a href="${ghUrl}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-top:12px;">前往 GitHub 阅读</a>
-          </div>
-        `;
-      }
+        </div>
+        <div class="ach-list">
+          ${game.achs.map(a => `
+            <div class="ach-row">
+              <div>
+                <div style="font-size:0.9rem;font-weight:600;">${a.title}</div>
+                <div style="font-size:0.78rem;color:var(--text-2);">${a.desc}</div>
+              </div>
+              <span class="ach-badge ${a.done ? "done" : "todo"}">${a.done ? "已解锁" : "待解锁"}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      document.getElementById("overlayChapter").textContent = game.chapter;
+      document.getElementById("overlayHint").textContent = game.hint;
     }
 
-    // 加载所有仓库数据
-    async function loadAllData(forceRefresh = false) {
-      const statusBadge = document.getElementById("apiStatusBadge");
-      statusBadge.textContent = "同步中...";
-
-      if (!forceRefresh) {
-        try {
-          const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-          if (cached && Date.now() - cached.time < CACHE_TTL) {
-            Object.assign(state, cached.data);
-            applyAllUi(cached.time);
-            statusBadge.textContent = "已缓存同步";
-            return;
-          }
-        } catch (_) {}
-      }
-
-      try {
-        // 并行获取 3 个仓库基础信息 + releases
-        const [relInfo, relList, savInfo, guiInfo] = await Promise.all([
-          fetchJson(`https://api.github.com/repos/${OWNER}/${REPOS.releases}`).catch(() => null),
-          fetchJson(`https://api.github.com/repos/${OWNER}/${REPOS.releases}/releases`).catch(() => []),
-          fetchJson(`https://api.github.com/repos/${OWNER}/${REPOS.saves}`).catch(() => null),
-          fetchJson(`https://api.github.com/repos/${OWNER}/${REPOS.guides}`).catch(() => null)
-        ]);
-
-        state.releasesInfo = relInfo;
-        state.releases = Array.isArray(relList) ? relList : [];
-        state.savesInfo = savInfo;
-        state.savesBranch = savInfo?.default_branch || "main";
-        state.guidesInfo = guiInfo;
-        state.guidesBranch = guiInfo?.default_branch || "main";
-
-        // 获取 README 和文件树
-        const relBranch = relInfo?.default_branch || "main";
-        const [readmeRes, savTree, guiTree] = await Promise.all([
-          fetchJson(`https://api.github.com/repos/${OWNER}/${REPOS.releases}/readme`).catch(() => null),
-          fetchJson(`https://api.github.com/repos/${OWNER}/${REPOS.saves}/git/trees/${state.savesBranch}?recursive=1`).catch(() => null),
-          fetchJson(`https://api.github.com/repos/${OWNER}/${REPOS.guides}/git/trees/${state.guidesBranch}?recursive=1`).catch(() => null)
-        ]);
-
-        if (readmeRes?.content) {
-          const mdText = decodeBase64Utf8(readmeRes.content);
-          const baseRaw = `https://raw.githubusercontent.com/${OWNER}/${REPOS.releases}/${relBranch}/`;
-          state.readmeHtml = renderMarkdown(mdText, baseRaw);
-        }
-
-        state.savesFiles = (savTree?.tree || []).filter(item => item.type === "blob");
-        state.guidesFiles = (guiTree?.tree || []).filter(item => item.type === "blob");
-
-        const now = Date.now();
-        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ time: now, data: state }));
-        applyAllUi(now);
-        statusBadge.textContent = "GitHub Live";
-      } catch (err) {
-        statusBadge.textContent = "连接受限";
-        document.getElementById("lastSyncText").textContent = "GitHub API 暂时不可用或达到频率限制";
-      }
-    }
-
-    function applyAllUi(timestamp) {
-      document.getElementById("statReleaseStars").textContent = `★ ${state.releasesInfo?.stargazers_count ?? "--"}`;
-      document.getElementById("statSavesStars").textContent = `★ ${state.savesInfo?.stargazers_count ?? "--"}`;
-      document.getElementById("statGuidesStars").textContent = `★ ${state.guidesInfo?.stargazers_count ?? "--"}`;
-      document.getElementById("lastSyncText").textContent =
-        "最近同步: " + new Date(timestamp).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
-
-      renderReleases();
-      renderSaves(document.getElementById("savesSearch").value);
-      renderGuides(document.getElementById("guidesSearch").value);
-    }
-
-    // 搜索与刷新绑定
-    document.getElementById("savesSearch").addEventListener("input", e => renderSaves(e.target.value));
-    document.getElementById("guidesSearch").addEventListener("input", e => renderGuides(e.target.value));
-    document.getElementById("refreshBtn").addEventListener("click", () => {
-      sessionStorage.removeItem(CACHE_KEY);
-      loadAllData(true);
+    document.querySelectorAll(".plat-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".plat-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        curPlat = tab.dataset.plat;
+        curGameIdx = 0;
+        renderMockClient();
+      });
     });
 
-    // 启动
-    loadAllData();
+    renderMockClient();
+
+    // 2. 官方示意图切换
+    document.querySelectorAll(".diag-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".diag-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("diagramImg").src =
+          `https://raw.githubusercontent.com/${OWNER}/${REL_REPO}/main/images/v0.8.5/${btn.dataset.img}`;
+        document.getElementById("diagramCaption").textContent = btn.dataset.cap;
+      });
+    });
+
+    // 3. 成就解锁 Toast
+    let toastTimer = null;
+    document.getElementById("previewOverlayBtn").addEventListener("click", () => {
+      const el = document.getElementById("toast");
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+    });
+
+    // 4. 登录 / 注册 Modal 交互
+    const authModal = document.getElementById("authModal");
+    document.getElementById("openAuthBtn").addEventListener("click", () => authModal.classList.add("open"));
+    document.getElementById("closeAuthBtn").addEventListener("click", () => authModal.classList.remove("open"));
+    authModal.addEventListener("click", e => { if (e.target === authModal) authModal.classList.remove("open"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") authModal.classList.remove("open"); });
+
+    document.querySelectorAll(".modal-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".modal-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const m = tab.dataset.mtab;
+        document.getElementById("loginForm").style.display = m === "login" ? "block" : "none";
+        document.getElementById("registerForm").style.display = m === "register" ? "block" : "none";
+        document.getElementById("clientConnectPane").style.display = m === "client" ? "block" : "none";
+      });
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      document.getElementById("loginMsg").style.display = "block";
+    });
+    document.getElementById("registerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      document.getElementById("registerMsg").style.display = "block";
+    });
+
+    // 5. 实时同步 Releases 与 Saves/Guides 目录统计
+    function escapeHtml(s = "") {
+      return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+    function fmtBytes(b) {
+      if (!b) return "";
+      if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+      return (b / 1024 / 1024).toFixed(1) + " MB";
+    }
+
+    async function loadLiveProductData() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${OWNER}/${REL_REPO}/releases`);
+        if (res.ok) {
+          const releases = await res.json();
+          if (Array.isArray(releases) && releases.length) {
+            const latest = releases[0];
+            const tag = latest.tag_name || latest.name || "v0.8.5";
+            const exe = (latest.assets || []).find(a => /\.exe$/i.test(a.name)) || (latest.assets || [])[0];
+
+            document.getElementById("heroVersionTag").textContent = tag;
+            document.getElementById("heroReleaseText").textContent =
+              `Windows 10/11 (64位) ${tag} 现已发布 · 查看更新日志 →`;
+            document.getElementById("stripReleaseCount").textContent = `${releases.length} 个公开版本`;
+
+            if (exe) {
+              const btn = document.getElementById("heroDownloadBtn");
+              btn.href = exe.browser_download_url;
+              btn.target = "_blank";
+              document.getElementById("heroDownloadLabel").textContent = `免费下载 ${tag} (.exe)`;
+              document.getElementById("navDownloadBtn").href = exe.browser_download_url;
+              document.getElementById("navDownloadBtn").target = "_blank";
+            }
+
+            const assetsHtml = (latest.assets || []).map(a => `
+              <div class="asset-row">
+                <div style="min-width:0;">
+                  <div style="font-family:var(--font-mono);font-size:0.86rem;font-weight:600;word-break:break-all;">${escapeHtml(a.name)}</div>
+                  <div style="font-size:0.76rem;color:var(--text-3);">${fmtBytes(a.size)} · 已下载 ${a.download_count ?? 0} 次</div>
+                </div>
+                <a href="${a.browser_download_url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">下载</a>
+              </div>
+            `).join("") || `<p style="color:var(--text-2);margin-top:10px;">请前往 GitHub Releases 页面查看附件。</p>`;
+
+            const historyHtml = releases.slice(1, 5).map(r => `
+              <div class="mini-row">
+                <div>
+                  <strong>${escapeHtml(r.tag_name || r.name)}</strong>
+                  <div style="font-size:0.76rem;color:var(--text-3);">${new Date(r.published_at).toLocaleDateString("zh-CN")}</div>
+                </div>
+                <a href="${r.html_url}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">查看详情</a>
+              </div>
+            `).join("");
+
+            document.getElementById("downloadContainer").innerHTML = `
+              <div class="release-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+                  <span class="release-pill-tag">最新版本 · ${escapeHtml(tag)}</span>
+                  <span style="font-size:0.82rem;color:var(--text-2);">发布于 ${new Date(latest.published_at).toLocaleDateString("zh-CN")}</span>
+                </div>
+                <h3 style="font-size:1.4rem;margin:12px 0 6px;">${escapeHtml(latest.name || `Achievement Engine ${tag}`)}</h3>
+                <div class="changelog-box">${escapeHtml(latest.body || "持续优化多平台同步与攻略编辑体验。")}</div>
+                <div style="margin-top:16px;">${assetsHtml}</div>
+              </div>
+              <div class="panel-card">
+                <h3 style="margin-bottom:10px;">系统要求与历史版本</h3>
+                <p style="font-size:0.88rem;color:var(--text-2);margin-bottom:16px;">
+                  运行环境：<strong>Windows 10 / Windows 11 (64 位)</strong>。<br/>
+                  安装后首次启动按指引连接 Steam / PSN / Epic 即可开始使用。
+                </p>
+                <div class="mini-list">${historyHtml}</div>
+                <a href="https://github.com/${OWNER}/${REL_REPO}/releases" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="width:100%;">查看全部历史版本 →</a>
+              </div>
+            `;
+          }
+        }
+      } catch (_) {}
+
+      // 读取社区存档目录 catalog/index.json
+      try {
+        const savRes = await fetch(`https://raw.githubusercontent.com/${OWNER}/achievement-engine-saves/main/catalog/index.json`);
+        if (savRes.ok) {
+          const catalog = await savRes.json();
+          const games = Array.isArray(catalog?.games) ? catalog.games : (Array.isArray(catalog) ? catalog : []);
+          const box = document.getElementById("savesCatalogPreview");
+          if (games.length) {
+            box.innerHTML = games.slice(0, 4).map(g => `
+              <div class="mini-row">
+                <span>${escapeHtml(g.gameName || g.name || `Steam AppID ${g.appId || g.id}`)}</span>
+                <span style="color:var(--green);font-family:var(--font-mono);font-size:0.8rem;">${g.resourceCount || g.count || 1} 份存档</span>
+              </div>
+            `).join("");
+          } else {
+            box.innerHTML = `<div class="mini-row"><span>社区存档库已就绪（支持软件内一键投稿）</span><span style="color:var(--green);">Live</span></div>`;
+          }
+        }
+      } catch (_) {}
+    }
+
+    loadLiveProductData();
   </script>
 </body>
 </html>
